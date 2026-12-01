@@ -1,2 +1,9 @@
+from game.turn import play_hand
+
 def run():
-    pass
+    player = []
+    computer = []
+    
+    play_hand(player, computer)
+    
+    

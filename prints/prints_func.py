@@ -3,4 +3,6 @@ def print_player_cards(player):
     
     for i, card in enumerate(player):
         print(f'[{i+1}] {card[0]}{card[1]} ', end='')
+        
+    print()
     

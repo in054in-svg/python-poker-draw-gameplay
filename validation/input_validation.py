@@ -2,8 +2,10 @@ def is_valid_choice(choice_text):
     while True:
         choice_list = choice_text.strip().split()
         
-        for i, c in enumerate(choice):
-            if len(choice) < 1 or len(choice) > 3 or not c.isdigit() or c not in ['1', '2', '3', '4', '5'] or c in choice[:i]:
+        for i, c in enumerate(choice_list):
+            if len(choice_list) > 3 or not c.isdigit() or c not in ['1', '2', '3', '4', '5'] or c in choice_list[:i]:
                 return False
 
-        return True
+            choice_list[i] = int(c)
+        
+        return choice_list
