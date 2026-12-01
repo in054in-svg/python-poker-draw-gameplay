@@ -22,4 +22,4 @@ def give_cards(deck, player, computer):
         
 def change_cards(deck, player, choice_list):
     for choice in choice_list:
-        player[choice - 1] = deck.pop()
+        player[choice] = deck.pop()

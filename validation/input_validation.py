@@ -6,6 +6,6 @@ def is_valid_choice(choice_text):
             if len(choice_list) > 3 or not c.isdigit() or c not in ['1', '2', '3', '4', '5'] or c in choice_list[:i]:
                 return False
 
-            choice_list[i] = int(c)
+            choice_list[i] = int(c) - 1
         
         return choice_list

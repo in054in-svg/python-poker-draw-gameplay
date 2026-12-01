@@ -6,3 +6,5 @@ def player_change(deck, player):
     
     if choice_list:
         change_cards(deck, player, choice_list)
+        
+    return len(choice_list)
