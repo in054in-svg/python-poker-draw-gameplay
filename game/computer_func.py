@@ -1,4 +1,5 @@
 from cards.deck import change_cards
+from game.game_func import check_flush
 
 def computer_change(deck, computer):
     if check_flush(computer):
@@ -6,23 +7,17 @@ def computer_change(deck, computer):
     
     indexes = check_singles_cards(computer)
     if indexes:
-        change_cards(deck, player, indexes)
+        change_cards(deck, computer, indexes)
     
     return len(indexes)
 
 
-def check_flush(computer):
-    for i, card in enumerate(computer[1:]):
-        if card[1] != computer[i][1]:
-            return False
-        
-    return True
-
-
 def check_singles_cards(computer):
     singles_cards = []
+    check_list = list(map(lambda c: c[0], computer))
+    check_list.sort()
     for i, card in enumerate(computer):
-        if computer.count(card) == 1:
+        if check_list.count(card[0]) == 1:
             singles_cards.append(i)
             
             if len(singles_cards) >= 3:

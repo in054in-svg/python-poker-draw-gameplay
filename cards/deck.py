@@ -2,12 +2,7 @@ from random import shuffle
 
 def create_deck():
     deck = []
-    specials = {1: 'A', 11: 'J', 12: 'Q', 13: 'K'}
-    
-    for i in range(1, 14):
-        if i in specials:
-            i = specials[i]
-        
+    for i in range(2, 15):
         deck += [(i, '♥'), (i, '♠'), (i, '♦'), (i, '♣')]
     
     shuffle(deck)    
