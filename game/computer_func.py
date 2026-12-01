@@ -15,10 +15,11 @@ def computer_change(deck, computer):
 def check_singles_cards(computer):
     singles_cards = []
     check_list = list(map(lambda c: c[0], computer))
-    check_list.sort()
-    for i, card in enumerate(computer):
+    sort_computer = sorted(computer)
+    
+    for i, card in enumerate(sort_computer):
         if check_list.count(card[0]) == 1:
-            singles_cards.append(i)
+            singles_cards.append(check_list.index(card[0]))
             
             if len(singles_cards) >= 3:
                 break
