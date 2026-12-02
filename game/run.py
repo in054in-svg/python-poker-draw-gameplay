@@ -6,6 +6,7 @@ def run():
     scores = {'player': 0, 'computer': 0}
     
     for i in range(10):
+        print(f'Hand {i+1} of 10 | Score: You {scores['player']} - Computer {scores['computer']}')
         player = []
         computer = []
         play_hand(player, computer, scores)
