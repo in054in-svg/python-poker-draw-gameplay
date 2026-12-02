@@ -29,41 +29,14 @@ def check_hand_results(hand, counters):
         return 5 if check_flush(hand) else 1
         
 
-def check_high_card(player, computer):
+def check_equal_results(player_counters, computer_counters):
     for i in range(5):
-        if player[i] > computer[i]:
+        if player_counters[i][0] > computer_counters[i][0]:
             return 'You win the hand!'
-        elif player[i] < computer[i]:   
+        elif player_counters[i][0] < computer_counters[i][0]:   
             return 'Computer win the hand!'
-    
+            
     return 'Its a draw!'
-
-
-def check_high_pair(player, computer):
-    player = sorted(player, key=lambda p: player.count(p))
-    computer = sorted(computer, key=lambda c: computer.count(c))
-    
-    return check_high_card(player, computer)
-    
-    
-
-
-def check_equal_results(player, computer, results):
-    match results:
-        case 1:
-            return check_high_card(player, computer)
-        case 2:
-            pass
-        case 3:
-            pass
-        case 4:
-            pass
-        case 5:
-            pass
-        case 6:
-            pass
-        case 7:
-            pass
 
 
 def check_win(player, computer):
@@ -76,12 +49,13 @@ def check_win(player, computer):
     player_results = check_hand_results(player, player_counters)
     computer_results = check_hand_results(computer, computer_counters)
     
-    player_nums.sort(reverse=True)
-    computer_nums.sort(reverse=True)
+    player_counters = sorted(player_counters.items(), key= lambda p: (p[1], p[0]), reverse=True)
+    computer_counters = sorted(computer_counters.items(), key= lambda c: (c[1], c[0]), reverse=True)
+    
     
     if player_results > computer_results:
         return 'You win the hand!'
     elif player_results < computer_results:
         return 'Computer win the hand!'
     else:
-        return check_equal_results(player_nums, computer_nums, player_results)
+        return check_equal_results(player_counters, computer_counters)
