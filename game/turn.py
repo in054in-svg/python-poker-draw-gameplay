@@ -8,8 +8,7 @@ def play_hand(player, computer, scores):
     deck = create_deck()
     give_cards(deck, player, computer)
     
-    print_player_cards(player, 'Your')
-    print_player_cards(computer, 'Computer')
+    print_player_cards(player)
     
     player_replaced = player_change(deck, player)
     

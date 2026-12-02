@@ -1,7 +1,7 @@
-def print_player_cards(player, title):
+def print_player_cards(player):
     specials = {11: 'J', 12: 'Q', 13: 'K', 14: 'A'}
     
-    print(f'{title} hand: ', end='')
+    print('Your hand: ', end='')
     
     for i, card in enumerate(player):
         card_num = card[0]
